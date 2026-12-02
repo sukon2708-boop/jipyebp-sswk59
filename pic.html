@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>วงล้อสุ่มความทรงจำ</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap"
+rel="stylesheet"
+>
+
+<style>
+
+/* =================================
+   RESET
+================================= */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Prompt", sans-serif;
+
+  background:
+    url("bg.png")
+    center center / cover
+    no-repeat fixed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #8c5d6b;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#wheel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.pic-container {
+  position: relative;
+
+  width: min(435px, 100vw);
+
+  height: 100vh;
+  min-height: 650px;
+  max-height: 850px;
+
+  overflow: hidden;
+}
+
+
+/* =================================
+   TITLE
+================================= */
+
+.title {
+  position: absolute;
+
+  top: 15px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(350px, calc(100% - 20px));
+
+  z-index: 20;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+}
+
+.title img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/* =================================
+   WHEEL STAGE
+================================= */
+
+.wheel-stage {
+  position: absolute;
+
+  top: 155px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* =================================
+   WHEEL WRAPPER
+================================= */
+
+.wheel-wrap {
+  position: relative;
+
+  width: min(390px, 94vw);
+
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  filter:
+    drop-shadow(0 8px 12px rgba(180, 90, 120, .18));
+}
+
+
+/* =================================
+   CANVAS
+================================= */
+
+#wheel {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =================================
+   POINTER
+================================= */
+
+.pointer {
+  position: absolute;
+
+  top: -9px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 0;
+  height: 0;
+
+  border-left: 19px solid transparent;
+  border-right: 19px solid transparent;
+
+  border-top: 42px solid #e879a5;
+
+  z-index: 5;
+
+  filter:
+    drop-shadow(0 3px 3px rgba(0,0,0,.15));
+}
+
+
+/* =================================
+   CENTER DECORATION
+================================= */
+
+.center-decoration {
+  position: absolute;
+
+  width: 75px;
+  height: 75px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  border: 7px solid #ee91b2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 27px;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  box-shadow:
+    0 3px 10px rgba(180, 90, 120, .15);
+}
+
+
+/* =================================
+   BUTTON ROW
+================================= */
+
+.button-row {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 25px;
+
+  width: 100%;
+}
+
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.nav-btn {
+  display: block;
+
+  width: 145px;
+
+  flex: 0 0 145px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  line-height: 0;
+
+  transition: transform .2s ease;
+}
+
+.nav-btn img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px);
+}
+
+.nav-btn:active {
+  transform: scale(.95);
+}
+
+
+/* =================================
+   RANDOM BUTTON
+   ขนาดเท่ากับ BACK BUTTON
+================================= */
+
+.random-btn {
+  display: block;
+
+  width: 145px;
+
+  flex: 0 0 145px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  line-height: 0;
+
+  transition: transform .2s ease;
+}
+
+.random-btn img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.random-btn:hover {
+  transform: translateY(-3px);
+}
+
+.random-btn:active {
+  transform: scale(.95);
+}
+
+.random-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   RESULT MODAL
+================================= */
+
+.modal-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(60, 35, 45, .48);
+}
+
+.modal {
+  width: min(340px, 90vw);
+
+  padding: 30px 22px;
+
+  background: #fff7fa;
+
+  border: 3px solid #f3b4cb;
+
+  border-radius: 25px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 40px rgba(120, 60, 80, .2);
+
+  animation: pop .35s ease;
+}
+
+.modal h3 {
+  color: #c66b8c;
+
+  font-size: 21px;
+
+  margin: 0 0 15px;
+}
+
+#resultText {
+  color: #98566f;
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  margin: 15px 0 25px;
+
+  line-height: 1.7;
+}
+
+.modal-close {
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 10px 35px;
+
+  background: #ed9fba;
+
+  color: #ffffff;
+
+  font-family: "Prompt", sans-serif;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.modal-close:hover {
+  background: #e879a5;
+}
+
+@keyframes pop {
+
+  from {
+    transform: scale(.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 500px) {
+
+  .pic-container {
+    width: 100vw;
+
+    height: 100svh;
+    min-height: 600px;
+    max-height: none;
+  }
+
+  .title {
+    top: 15px;
+
+    width: min(350px, calc(100% - 20px));
+  }
+
+  .wheel-stage {
+    top: 145px;
+  }
+
+  .wheel-wrap {
+    width: min(390px, 94vw);
+  }
+
+  .button-row {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .nav-btn,
+  .random-btn {
+    width: min(135px, 38vw);
+    flex: 0 0 min(135px, 38vw);
+  }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  .title {
+    top: 12px;
+
+    width: min(320px, calc(100% - 20px));
+  }
+
+  .wheel-stage {
+    top: 132px;
+  }
+
+  .wheel-wrap {
+    width: 90vw;
+  }
+
+  .button-row {
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+}
+
+
+/* =================================
+   SHORT SCREEN
+================================= */
+
+@media (max-height: 700px) {
+
+  .pic-container {
+    min-height: 100vh;
+  }
+
+  .title {
+    top: 8px;
+  }
+
+  .wheel-stage {
+    top: 100px;
+  }
+
+  .wheel-wrap {
+    width: min(340px, 82vw);
+  }
+
+  .button-row {
+    margin-top: 12px;
+  }
+
+}
+
+
+/* =================================
+   VERY SHORT SCREEN
+================================= */
+
+@media (max-height: 600px) {
+
+  .title {
+    top: 3px;
+    width: 280px;
+  }
+
+  .wheel-stage {
+    top: 65px;
+  }
+
+  .wheel-wrap {
+    width: min(290px, 65vw);
+  }
+
+  .center-decoration {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .button-row {
+    margin-top: 8px;
+  }
+
+  .nav-btn,
+  .random-btn {
+    width: 115px;
+    flex-basis: 115px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="pic-container">
+
+
+  <!-- TITLE -->
+
+  <div class="title">
+
+    <img
+      src="text3.png"
+      alt="ความทรงจำของเรา"
+      draggable="false"
+    >
+
+  </div>
+
+
+  <!-- WHEEL STAGE -->
+
+  <div class="wheel-stage">
+
+
+    <!-- WHEEL -->
+
+    <div class="wheel-wrap">
+
+      <canvas
+        id="wheel"
+        width="700"
+        height="700"
+      ></canvas>
+
+      <div class="pointer"></div>
+
+      <div class="center-decoration">
+        💗
+      </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="button-row">
+
+
+      <!-- BACK BUTTON -->
+
+      <a
+        href="song.html"
+        class="nav-btn"
+        aria-label="ย้อนกลับ"
+      >
+
+        <img
+          src="back.png"
+          alt="ย้อนกลับ"
+          draggable="false"
+        >
+
+      </a>
+
+
+      <!-- RANDOM BUTTON -->
+
+      <button
+        class="random-btn"
+        id="spinBtn"
+        type="button"
+        aria-label="หมุนวงล้อ"
+      >
+
+        <img
+          src="random.png"
+          alt="หมุนวงล้อ"
+          draggable="false"
+        >
+
+      </button>
+
+
+    </div>
+
+  </div>
+
+</main>
+
+
+
+<!-- RESULT MODAL -->
+
+<div
+  class="modal-backdrop"
+  id="modalBackdrop"
+>
+
+  <div class="modal">
+
+    <h3>
+    ผลลัพธ์ของวงล้อคือ…
+    </h3>
+
+    <p id="resultText"></p>
+
+    <button
+      class="modal-close"
+      id="closeModalBtn"
+      type="button"
+    >
+      ปิด 
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* =================================
+   ELEMENTS
+================================= */
+
+
+const canvas =
+  document.getElementById("wheel");
+
+const ctx =
+  canvas.getContext("2d");
+
+const spinBtn =
+  document.getElementById("spinBtn");
+
+const modalBackdrop =
+  document.getElementById("modalBackdrop");
+
+const resultText =
+  document.getElementById("resultText");
+
+const closeModalBtn =
+  document.getElementById("closeModalBtn");
+
+
+/* =================================
+   ITEMS
+   แก้ไขรายการสุ่มได้ตรงนี้
+================================= */
+
+const items = [
+
+  "ตามใจ 1 วัน อยากทำอะไรได้หมด",
+
+  "เลือกเมนูอาหารที่อยากกิน",
+
+  "ขอของขวัญ 1 ชิ้น",
+
+  "เลือกหนังหรือซีรีส์ที่อยากดูด้วยกัน",
+
+  "ขอให้ทำตามคำขอ 1 อย่าง",
+
+  "ได้รับเงินขวัญถุงวันเกิด 🎁"
+
+];
+/* =================================
+   CLICK WHEEL TO SPIN
+================================= */
+
+canvas.addEventListener("click", spin);
+
+/* =================================
+   PASTEL PINK COLORS
+================================= */
+
+const colors = [
+
+  "#F4A6C1",
+
+  "#FFFFFF",
+
+  "#EE91B2",
+
+  "#FFF0F5",
+
+  "#F7BBD0",
+
+  "#FFFFFF"
+
+];
+
+
+/* =================================
+   WHEEL SETTINGS
+================================= */
+
+let angle = 0;
+
+let spinning = false;
+
+const cx = canvas.width / 2;
+
+const cy = canvas.height / 2;
+
+const radius = 295;
+
+const slice =
+  (Math.PI * 2) / items.length;
+
+
+/* =================================
+   DRAW WHEEL
+================================= */
+
+function draw() {
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  /* OUTER CIRCLE */
+
+  ctx.beginPath();
+
+  ctx.arc(
+    cx,
+    cy,
+    radius + 13,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fillStyle = "#FFFFFF";
+
+  ctx.fill();
+
+  ctx.lineWidth = 9;
+
+  ctx.strokeStyle = "#EE91B2";
+
+  ctx.stroke();
+
+
+  /* WHEEL SLICES */
+
+  for (
+    let i = 0;
+    i < items.length;
+    i++
+  ) {
+
+    const a0 =
+      angle + i * slice - Math.PI / 2;
+
+    const a1 =
+      a0 + slice;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(cx, cy);
+
+    ctx.arc(
+      cx,
+      cy,
+      radius,
+      a0,
+      a1
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle =
+      colors[i % colors.length];
+
+    ctx.fill();
+
+    ctx.lineWidth = 3;
+
+    ctx.strokeStyle = "#FFFFFF";
+
+    ctx.stroke();
+
+
+    /* TEXT */
+
+    ctx.save();
+
+    ctx.translate(cx, cy);
+
+    ctx.rotate(a0 + slice / 2);
+
+    ctx.textAlign = "right";
+
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#754657";
+
+    ctx.font = "bold 14px Prompt";
+
+    ctx.fillText(
+      items[i],
+      radius - 25,
+      0,
+      230
+    );
+
+    ctx.restore();
+
+  }
+
+
+  /* BORDER */
+
+  ctx.beginPath();
+
+  ctx.arc(
+    cx,
+    cy,
+    radius,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.lineWidth = 5;
+
+  ctx.strokeStyle = "#E879A5";
+
+  ctx.stroke();
+
+
+  /* DECORATION DOTS */
+
+  for (let i = 0; i < 24; i++) {
+
+    const a =
+      i * Math.PI * 2 / 24 - Math.PI / 2;
+
+    const x =
+      cx + Math.cos(a) * (radius + 4);
+
+    const y =
+      cy + Math.sin(a) * (radius + 4);
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+      x,
+      y,
+      5,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle = "#FFFFFF";
+
+    ctx.fill();
+
+  }
+
+}
+
+
+/* =================================
+   PICK RESULT
+================================= */
+
+function pickResult() {
+
+  let a = (-angle) % (Math.PI * 2);
+
+  if (a < 0) {
+    a += Math.PI * 2;
+  }
+
+  const index =
+    Math.floor(a / slice) % items.length;
+
+  return items[index];
+
+}
+
+
+/* =================================
+   SPIN WHEEL
+================================= */
+
+function spin() {
+
+  if (spinning) return;
+
+  spinning = true;
+
+  spinBtn.disabled = true;
+
+
+  const start = angle;
+
+
+  // หมุนประมาณ 5-8 รอบ
+
+  const extraTurns =
+    5 + Math.random() * 3;
+
+
+  const randomAngle =
+    Math.random() * Math.PI * 2;
+
+
+  const target =
+    start +
+    extraTurns * Math.PI * 2 +
+    randomAngle;
+
+
+  // ระยะเวลาหมุน 4.5 วินาที
+
+  const duration = 4500;
+
+  const startTime = performance.now();
+
+
+  /* EASING */
+
+  function easeOutCubic(t) {
+
+    return 1 - Math.pow(1 - t, 3);
+
+  }
+
+
+  /* ANIMATION */
+
+  function frame(time) {
+
+    const progress = Math.min(
+      1,
+      (time - startTime) / duration
+    );
+
+    const eased =
+      easeOutCubic(progress);
+
+
+    angle =
+      start + (target - start) * eased;
+
+
+    draw();
+
+
+    if (progress < 1) {
+
+      requestAnimationFrame(frame);
+
+    } else {
+
+      // แสดงผลลัพธ์
+
+      const result = pickResult();
+
+      resultText.textContent = result;
+
+      modalBackdrop.style.display = "flex";
+
+
+      spinning = false;
+
+      spinBtn.disabled = false;
+
+    }
+
+  }
+
+  requestAnimationFrame(frame);
+
+}
+
+
+/* =================================
+   CLOSE MODAL
+================================= */
+
+closeModalBtn.addEventListener(
+  "click",
+  () => {
+
+    modalBackdrop.style.display = "none";
+
+  }
+);
+
+
+modalBackdrop.addEventListener(
+  "click",
+  (e) => {
+
+    if (e.target === modalBackdrop) {
+
+      modalBackdrop.style.display = "none";
+
+    }
+
+  }
+);
+
+
+/* =================================
+   SPIN BUTTON
+================================= */
+
+spinBtn.addEventListener(
+  "click",
+  spin
+);
+
+
+/* =================================
+   INITIALIZE
+================================= */
+
+document.fonts.ready.then(() => {
+
+  draw();
+
+});
+
+</script>
+
+</body>
+</html>
